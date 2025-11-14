@@ -1,0 +1,74 @@
+-- Usar la base de datos
+USE sistema_pqrsd;
+
+-- =============================================================================
+-- INSERTAR DATOS DE PRUEBA
+-- =============================================================================
+
+-- Insertar roles
+INSERT INTO roles (nombre, descripcion) VALUES
+('Administrador', 'Encargado de supervisar y gestionar el proceso PQRSD'),
+('Funcionario', 'Responsable de responder PQRSD asignadas'),
+('Usuario', 'Persona externa que registra PQRSD');
+
+-- Insertar áreas
+INSERT INTO areas (nombre, descripcion) VALUES
+('Atención al Ciudadano', 'Recepción inicial de PQRSD'),
+('Recursos Humanos', 'PQRSD relacionadas con personal'),
+('Contabilidad', 'PQRSD relacionadas con aspectos financieros'),
+('Jurídica', 'PQRSD de carácter legal y denuncias'),
+('Tecnología', 'PQRSD relacionadas con sistemas informáticos'),
+('Infraestructura', 'PQRSD relacionadas con mantenimiento y obras'),
+('Salud', 'PQRSD relacionadas con servicios médicos'),
+('Educación', 'PQRSD relacionadas con servicios educativos');
+
+-- Insertar usuarios (administradores, funcionarios y usuarios regulares)
+INSERT INTO usuarios (nombre, email, password, area_id, rol_id) VALUES
+-- Administradores
+('Carlos Mendoza', 'admin@pqrsd.com', 'admin123', 1, 1),
+('María González', 'maria.gonzalez@pqrsd.com', 'admin456', 5, 1),
+
+-- Funcionarios
+('Juan Pérez', 'juan.perez@pqrsd.com', 'func123', 1, 2),
+('Ana Rodríguez', 'ana.rodriguez@pqrsd.com', 'func456', 2, 2),
+('Luis García', 'luis.garcia@pqrsd.com', 'func789', 3, 2),
+('Carmen López', 'carmen.lopez@pqrsd.com', 'func012', 4, 2),
+('Pedro Martínez', 'pedro.martinez@pqrsd.com', 'func345', 5, 2),
+
+-- Usuarios regulares
+('Roberto Silva', 'roberto.silva@email.com', 'user123', NULL, 3),
+('Laura Ramírez', 'laura.ramirez@email.com', 'user456', NULL, 3),
+('Miguel Torres', 'miguel.torres@email.com', 'user789', NULL, 3),
+('Sofia Herrera', 'sofia.herrera@email.com', 'user012', NULL, 3),
+('Javier Castro', 'javier.castro@email.com', 'user345', NULL, 3);
+
+-- Insertar PQRSD de ejemplo
+INSERT INTO pqrsd (tipo, descripcion, solicitante_nombre, solicitante_identificacion, solicitante_contacto, medio, tipo_peticionario, area_id, prioridad, estado, fecha_creacion, fecha_limite, fecha_resolucion, respuesta) VALUES
+('Petición', 'Solicito información sobre los requisitos para acceder a los programas de vivienda social.', 'Roberto Silva', '123456789', 'roberto.silva@email.com', 'Pagina_web', 'Persona natural', 1, 'Media', 'Resuelta', '2024-01-15 09:30:00', '2024-01-25 23:59:59', '2024-01-20 14:15:00', 'Para acceder a los programas de vivienda social se requiere: 1. Ser mayor de edad, 2. No ser propietario de vivienda, 3. Tener ingresos menores a 2 salarios mínimos, 4. Documentos de identificación vigentes. Puede presentar su solicitud en nuestra oficina principal.'),
+('Queja', 'El funcionario de turno me atendió de mala manera y se negó a proporcionar información.', 'Laura Ramírez', '987654321', '3001234567', 'Presencial', 'Persona natural', 1, 'Alta', 'En Proceso', '2024-02-10 14:45:00', '2024-02-15 23:59:59', NULL, NULL),
+('Reclamo', 'Hace más de un mes solicité la reparación de un bache en mi barrio y aún no han actuado.', 'Miguel Torres', '456789123', 'miguel.torres@email.com', 'Correo_electronico', 'Persona natural', 6, 'Alta', 'Pendiente', '2024-02-28 11:20:00', '2024-03-04 23:59:59', NULL, NULL),
+('Solicitud', 'Requiero una copia de mi historial laboral de los últimos 5 años.', 'Sofia Herrera', '321654987', 'sofia.herrera@email.com', 'WhatsApp', 'Persona natural', 2, 'Baja', 'Resuelta', '2024-01-22 16:10:00', '2024-02-06 23:59:59', '2024-01-30 10:45:00', 'Se ha enviado su historial laboral completo al correo electrónico registrado. Si no lo recibe en 24 horas, por favor contactarnos nuevamente.'),
+('Denuncia', 'He identificado un posible caso de corrupción en la contratación de servicios de limpieza.', 'Javier Castro', '789123456', 'javier.castro@email.com', 'Telefono', 'Persona natural', 4, 'Alta', 'En Proceso', '2024-02-15 08:30:00', '2024-02-20 23:59:59', NULL, NULL),
+('Petición', 'Solicito información estadística sobre el número de PQRSD atendidas en el último trimestre.', 'Carlos Rojas', '159753486', 'carlos.rojas@empresa.com', 'Correo_electronico', 'Persona jurídica', 5, 'Media', 'Resuelta', '2024-02-05 10:15:00', '2024-02-15 23:59:59', '2024-02-12 09:30:00', 'En el último trimestre se atendieron 1,245 PQRSD: 456 Peticiones, 321 Quejas, 289 Reclamos, 125 Solicitudes y 54 Denuncias. El reporte detallado se ha enviado a su correo.'),
+('Queja', 'El sistema de citas en línea no funciona correctamente desde hace una semana.', 'Martha Ortiz', '357159486', '3009876543', 'Pagina_web', 'Persona natural', 5, 'Alta', 'Resuelta', '2024-02-18 13:25:00', '2024-02-23 23:59:59', '2024-02-19 16:40:00', 'Hemos identificado y solucionado el problema técnico. El sistema de citas en línea ya se encuentra operativo. Agradecemos su paciencia y reporte.'),
+('Reclamo', 'El árbol frente a mi casa representa peligro por sus ramas secas y no han venido a podarlo.', 'Ricardo Molina', '258369147', 'ricardo.molina@email.com', 'Presencial', 'Persona natural', 6, 'Media', 'Pendiente', '2024-02-25 15:50:00', '2024-03-06 23:59:59', NULL, NULL),
+('Solicitud', 'Necesito autorización para realizar un evento cultural en el parque central.', 'Fundación Cultural Arte Vivo', '901234567', 'eventos@artevivo.org', 'Oficina_virtual', 'Persona jurídica', 7, 'Baja', 'En Proceso', '2024-02-20 11:05:00', '2024-03-06 23:59:59', NULL, NULL),
+('Denuncia', 'Presunto maltrato animal en una finca de las afueras de la ciudad.', 'Andrea Vargas', '654987321', 'andrea.vargas@email.com', 'Telefono', 'Persona natural', 4, 'Alta', 'Resuelta', '2024-01-30 09:40:00', '2024-02-04 23:59:59', '2024-02-03 14:20:00', 'Se realizó la verificación correspondiente y se aplicaron las medidas correctivas. El caso ha sido remitido a las autoridades competentes para seguimiento.');
+
+-- Insertar historial de algunas PQRSD
+INSERT INTO historial (pqrsd_id, usuario_id, accion, fecha) VALUES
+(1, 3, 'PQRSD registrada en el sistema', '2024-01-15 09:30:00'),
+(1, 3, 'Derivada al área de Atención al Ciudadano', '2024-01-15 09:35:00'),
+(1, 1, 'Respuesta preparada y enviada al ciudadano', '2024-01-20 14:15:00'),
+(2, 4, 'PQRSD registrada en el sistema', '2024-02-10 14:45:00'),
+(2, 4, 'En investigación con el departamento de Recursos Humanos', '2024-02-11 10:20:00'),
+(4, 5, 'PQRSD registrada en el sistema', '2024-01-22 16:10:00'),
+(4, 5, 'Solicitud procesada y documentación enviada', '2024-01-30 10:45:00'),
+(5, 7, 'PQRSD registrada en el sistema', '2024-02-15 08:30:00'),
+(5, 7, 'Derivada al área Jurídica para investigación', '2024-02-15 09:15:00'),
+(6, 8, 'PQRSD registrada en el sistema', '2024-02-05 10:15:00'),
+(6, 8, 'Reporte generado y enviado al solicitante', '2024-02-12 09:30:00'),
+(7, 8, 'PQRSD registrada en el sistema', '2024-02-18 13:25:00'),
+(7, 8, 'Problema técnico identificado y resuelto', '2024-02-19 16:40:00'),
+(10, 7, 'PQRSD registrada en el sistema', '2024-01-30 09:40:00'),
+(10, 7, 'Caso verificado y medidas aplicadas', '2024-02-03 14:20:00');

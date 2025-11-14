@@ -1,0 +1,60 @@
+-- Crear la base de datos
+CREATE DATABASE IF NOT EXISTS sistema_pqrsd CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE sistema_pqrsd;
+
+-- Tabla de roles
+CREATE TABLE roles (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(50) UNIQUE NOT NULL,
+    descripcion TEXT
+);
+
+-- Tabla de áreas
+CREATE TABLE areas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT
+);
+
+-- Tabla de usuarios
+CREATE TABLE usuarios (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(200) NOT NULL,
+    area_id INT,
+    rol_id INT NOT NULL,
+    FOREIGN KEY (area_id) REFERENCES areas(id),
+    FOREIGN KEY (rol_id) REFERENCES roles(id)
+);
+
+-- Tabla de PQRSD
+CREATE TABLE pqrsd (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    tipo VARCHAR(20) NOT NULL,
+    descripcion TEXT NOT NULL,
+    solicitante_nombre VARCHAR(200) NOT NULL,
+    solicitante_identificacion VARCHAR(50) NOT NULL,
+    solicitante_contacto VARCHAR(200) NOT NULL,
+    medio VARCHAR(20) NOT NULL,
+    tipo_peticionario VARCHAR(50) NOT NULL DEFAULT 'Persona natural',
+    area_id INT NOT NULL,
+    prioridad VARCHAR(10) NOT NULL,
+    estado VARCHAR(20) NOT NULL DEFAULT 'Pendiente',
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+    fecha_limite DATETIME NOT NULL,
+    fecha_resolucion DATETIME NULL,
+    respuesta TEXT,
+    FOREIGN KEY (area_id) REFERENCES areas(id)
+);
+
+-- Tabla de historial
+CREATE TABLE historial (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    pqrsd_id INT NOT NULL,
+    usuario_id INT NOT NULL,
+    accion TEXT NOT NULL,
+    fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (pqrsd_id) REFERENCES pqrsd(id),
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
